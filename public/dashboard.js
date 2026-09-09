@@ -1579,3 +1579,63 @@ if (mt5LoginForm) {
     });
 
 }
+
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+const mobileNavToggle =
+    document.getElementById("mobileNavToggle");
+
+const mobileNavOverlay =
+    document.querySelector(".mobile-nav-overlay");
+
+const mobileNavItems =
+    document.querySelectorAll(".sidebar .nav");
+
+
+/* Close mobile menu */
+function closeMobileNav() {
+
+    if (mobileNavToggle) {
+        mobileNavToggle.checked = false;
+    }
+
+}
+
+
+/* Close menu when a navigation item is clicked */
+mobileNavItems.forEach((navItem) => {
+
+    navItem.addEventListener("click", () => {
+
+        closeMobileNav();
+
+    });
+
+});
+
+
+/* Close menu when overlay is clicked */
+if (mobileNavOverlay) {
+
+    mobileNavOverlay.addEventListener("click", () => {
+
+        closeMobileNav();
+
+    });
+
+}
+
+
+/* Close menu with ESC */
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        closeMobileNav();
+
+    }
+
+});
