@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Quantum Orderflow Algo | Dashboard
+    </title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+
+
+<body>
+
+
+    <div class="layout">
+
+
+        <!-- =====================
+         SIDEBAR
+    ====================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="logo">
+
+
+                <div class="logo-box">
+                    Q
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        QUANTUM
+                        <span>ORDERFLOW</span>
+                    </strong>
+
+                    <small>
+                        Algo Trading Terminal
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            <nav>
+
+
+                <button class="nav active">
+                    ◈ Dashboard
+                </button>
+
+
+                <button class="nav">
+                    ▣ Positions
+                </button>
+
+
+                <button class="nav">
+                    ◷ Trade History
+                </button>
+
+
+                <button class="nav">
+                    ◒ Analytics
+                </button>
+
+
+                <button class="nav">
+                    ⚙ Settings
+                </button>
+
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+
+                <div class="connection">
+
+
+                    <span id="mt5Dot" class="dot"></span>
+
+
+                    <div>
+
+                        <strong id="mt5Status">
+                            MT5 Connecting...
+                        </strong>
+
+                        <small id="mt5StatusDetail">
+                            Connecting to MetaTrader 5
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+                <button id="logoutButton" class="logout">
+                    LOGOUT
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- =====================
+         MAIN
+    ====================== -->
+
+        <main class="main">
+
+
+            <!-- HEADER -->
+
+            <header class="header">
+
+
+                <div>
+
+                    <h1>
+                        Trading Dashboard
+                    </h1>
+
+
+                    <p id="userWelcome">
+                        Welcome back
+                    </p>
+
+
+                </div>
+
+
+                <div class="header-right">
+
+
+                    <span class="market-status">
+                        ● MARKET OPEN
+                    </span>
+
+                    <button id="mt5ConnectButton" class="mt5-connect-button" type="button">
+                        <span class="mt5-button-dot"></span>
+                        <span id="mt5ConnectLabel">Connect MT5</span>
+                    </button>
+
+
+                </div>
+
+
+            </header>
+
+
+            <section class="content">
+
+
+                <!-- =====================
+                 STATISTICS
+            ====================== -->
+
+                <div class="stats">
+
+
+                    <div class="card">
+
+                        <span>
+                            Balance
+                        </span>
+
+                        <strong id="balance">
+                            $0.00
+                        </strong>
+
+                        <small>
+                            Account Balance
+                        </small>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Equity
+                        </span>
+
+                        <strong id="equity">
+                            $0.00
+                        </strong>
+
+                        <small class="green">
+                            +$245.80
+                        </small>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Free Margin
+                        </span>
+
+                        <strong id="freeMargin">
+                            $0.00
+                        </strong>
+
+                        <small>
+                            96.1% available
+                        </small>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Used Margin
+                        </span>
+
+                        <strong id="usedMargin">
+                            $0.00
+                        </strong>
+
+                        <small>
+                            3.9%
+                        </small>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Floating P/L
+                        </span>
+
+                        <strong id="floatingPL">
+                            $0.00
+                        </strong>
+
+                        <small class="green">
+                            +2.46%
+                        </small>
+
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- =====================
+                 MARKET BAR
+            ====================== -->
+
+                <div class="market-bar">
+
+
+                    <div>
+
+                        <strong>
+                            XAUUSD
+                        </strong>
+
+                        <small>
+                            Gold / US Dollar
+                        </small>
+
+                    </div>
+
+
+                    <div class="price sell">
+
+
+                        <small>
+                            SELL
+                        </small>
+
+
+                        <strong id="sellPrice">
+                            2648.52
+                        </strong>
+
+
+                    </div>
+
+
+                    <div class="price buy">
+
+
+                        <small>
+                            BUY
+                        </small>
+
+
+                        <strong id="buyPrice">
+                            2648.74
+                        </strong>
+
+
+                    </div>
+
+
+                    <div class="market-info">
+
+
+                        <small>
+                            SPREAD
+                        </small>
+
+
+                        <strong>
+                            22 pts
+                        </strong>
+
+
+                    </div>
+
+
+                    <div class="market-info">
+
+
+                        <small>
+                            SESSION
+                        </small>
+
+
+                        <strong class="green">
+                            NEW YORK
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =====================
+                 CHART + OVERVIEW
+            ====================== -->
+
+                <div class="two-column">
+
+
+                    <div class="panel">
+
+
+                        <div class="panel-title">
+
+
+                            <div>
+
+                                <h3>
+                                    XAUUSD
+                                </h3>
+
+                                <small>
+                                    Live Price Chart
+                                </small>
+
+                            </div>
+
+
+                            <span class="green">
+                                LIVE
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="chart">
+
+                            <canvas id="priceChart"></canvas>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- OVERVIEW -->
+
+
+                    <div class="panel">
+
+
+                        <div class="panel-title">
+
+
+                            <div>
+
+                                <h3>
+                                    Account Overview
+                                </h3>
+
+                                <small>
+                                    Trading statistics
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="overview">
+
+
+                            <div>
+
+                                <span>
+                                    Total Trades
+                                </span>
+
+                                <strong id="totalTrades">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Winning Trades
+                                </span>
+
+                                <strong id="winningTrades" class="green">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Losing Trades
+                                </span>
+
+                                <strong id="losingTrades" class="red">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Win Rate
+                                </span>
+
+                                <strong id="winRate">
+                                    0.0%
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Profit Factor
+                                </span>
+
+                                <strong id="profitFactor">
+                                    0.00
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Max Drawdown
+                                </span>
+
+                                <strong id="maxDrawdown" class="red">
+                                    0.0%
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =====================
+                 OPEN POSITIONS
+            ====================== -->
+
+                <div class="panel">
+
+
+                    <div class="panel-title">
+
+
+                        <div>
+
+                            <h3>
+                                Open Positions
+                            </h3>
+
+                            <small>
+                                2 active positions
+                            </small>
+
+                        </div>
+
+
+                        <button class="close-all">
+                            CLOSE ALL
+                        </button>
+
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+
+                        <table>
+
+
+                            <thead>
+
+
+                                <tr>
+
+                                    <th>
+                                        Ticket
+                                    </th>
+
+                                    <th>
+                                        Symbol
+                                    </th>
+
+                                    <th>
+                                        Direction
+                                    </th>
+
+                                    <th>
+                                        Lots
+                                    </th>
+
+                                    <th>
+                                        Entry
+                                    </th>
+
+                                    <th>
+                                        Current
+                                    </th>
+
+                                    <th>
+                                        SL
+                                    </th>
+
+                                    <th>
+                                        TP
+                                    </th>
+
+                                    <th>
+                                        P/L
+                                    </th>
+
+                                    <th>
+                                        Duration
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+
+                            </thead>
+
+
+                            <tbody id="positionsBody">
+
+
+
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =====================
+                 PERFORMANCE + RISK
+            ====================== -->
+
+                <div class="two-column">
+
+
+                    <!-- PERFORMANCE -->
+
+
+                    <div class="panel">
+
+
+                        <div class="panel-title">
+
+
+                            <div>
+
+                                <h3>
+                                    Performance
+                                </h3>
+
+                                <small>
+                                    Account results
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="performance">
+
+
+                            <div>
+
+                                <span>
+                                    Total Profit
+                                </span>
+
+                                <strong class="green">
+                                    $1,824
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Total Loss
+                                </span>
+
+                                <strong class="red">
+                                    -$632
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Net Profit
+                                </span>
+
+                                <strong class="green">
+                                    $1,192
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Average Win
+                                </span>
+
+                                <strong>
+                                    $52.11
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Average Loss
+                                </span>
+
+                                <strong>
+                                    -$48.61
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Best Trade
+                                </span>
+
+                                <strong class="green">
+                                    +$184
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- RISK -->
+
+
+                    <div class="panel">
+
+
+                        <div class="panel-title">
+
+
+                            <div>
+
+                                <h3>
+                                    Risk Management
+                                </h3>
+
+                                <small>
+                                    Current configuration
+                                </small>
+
+                            </div>
+
+
+                            <span class="safe">
+                                SAFE
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="risk">
+
+
+                            <div>
+
+                                <span>
+                                    Risk / Trade
+                                </span>
+
+                                <strong>
+                                    1.0%
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Max Daily Loss
+                                </span>
+
+                                <strong>
+                                    5%
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Trades Today
+                                </span>
+
+                                <strong>
+                                    4 / 10
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Max Positions
+                                </span>
+
+                                <strong>
+                                    3
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Max Lot
+                                </span>
+
+                                <strong>
+                                    1.00
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Trailing Stop
+                                </span>
+
+                                <strong class="green">
+                                    ON
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =====================
+                 TRADE HISTORY
+            ====================== -->
+
+                <div class="panel">
+
+
+                    <div class="panel-title">
+
+
+                        <div>
+
+                            <h3>
+                                Recent Trade History
+                            </h3>
+
+                            <small>
+                                Latest completed trades
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+
+                        <table>
+
+
+                            <thead>
+
+
+                                <tr>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Ticket
+                                    </th>
+
+                                    <th>
+                                        Symbol
+                                    </th>
+
+                                    <th>
+                                        Direction
+                                    </th>
+
+                                    <th>
+                                        Entry
+                                    </th>
+
+                                    <th>
+                                        Exit
+                                    </th>
+
+                                    <th>
+                                        Lots
+                                    </th>
+
+                                    <th>
+                                        P/L
+                                    </th>
+
+                                    <th>
+                                        Result
+                                    </th>
+
+                                </tr>
+
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                <tr>
+
+                                    <td>
+                                        13 Aug 2026
+                                    </td>
+
+                                    <td>
+                                        #948120
+                                    </td>
+
+                                    <td>
+                                        XAUUSD
+                                    </td>
+
+                                    <td>
+
+                                        <span class="buy-tag">
+                                            BUY
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        2638.20
+                                    </td>
+
+                                    <td>
+                                        2644.90
+                                    </td>
+
+                                    <td>
+                                        0.20
+                                    </td>
+
+                                    <td class="green">
+                                        +$134
+                                    </td>
+
+                                    <td class="green">
+                                        WIN
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                        13 Aug 2026
+                                    </td>
+
+                                    <td>
+                                        #948004
+                                    </td>
+
+                                    <td>
+                                        EURUSD
+                                    </td>
+
+                                    <td>
+
+                                        <span class="sell-tag">
+                                            SELL
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        1.16882
+                                    </td>
+
+                                    <td>
+                                        1.16731
+                                    </td>
+
+                                    <td>
+                                        0.10
+                                    </td>
+
+                                    <td class="green">
+                                        +$151
+                                    </td>
+
+                                    <td class="green">
+                                        WIN
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                        12 Aug 2026
+                                    </td>
+
+                                    <td>
+                                        #947889
+                                    </td>
+
+                                    <td>
+                                        GBPUSD
+                                    </td>
+
+                                    <td>
+
+                                        <span class="buy-tag">
+                                            BUY
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        1.34521
+                                    </td>
+
+                                    <td>
+                                        1.34390
+                                    </td>
+
+                                    <td>
+                                        0.10
+                                    </td>
+
+                                    <td class="red">
+                                        -$42
+                                    </td>
+
+                                    <td class="red">
+                                        LOSS
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- MT5 CONNECTION MODAL -->
+    <div id="mt5Modal" class="mt5-modal" aria-hidden="true">
+
+        <div class="mt5-modal-backdrop" data-mt5-close></div>
+
+        <section class="mt5-modal-card">
+
+            <!-- CLOSE -->
+            <button id="mt5ModalClose" class="mt5-modal-close" type="button">
+                ×
+            </button>
+
+            <!-- =========================
+             STEP 1: SELECT BROKER
+        ========================== -->
+            <div id="mt5Step1" class="mt5-step active">
+
+                <div class="mt5-modal-heading">
+                    <span class="mt5-modal-eyebrow">
+                        STEP 1 OF 3
+                    </span>
+
+                    <h2>Connect your MT5 account</h2>
+
+                    <p>
+                        Search and select your broker to continue.
+                    </p>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="mt5-search-wrap">
+
+                    <span class="mt5-search-icon">⌕</span>
+
+                    <input id="mt5BrokerSearch" type="text" placeholder="Search broker..." autocomplete="off">
+
+                </div>
+
+                <!-- BROKER LIST -->
+                <div id="mt5BrokerList" class="mt5-broker-list">
+
+                    <button class="mt5-broker-option" type="button" data-broker="Blue Guardian">
+                        <span class="mt5-broker-logo">BG</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>Blue Guardian</strong>
+                            <small>Funded Trading</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+
+                    <button class="mt5-broker-option" type="button" data-broker="FundedNext">
+                        <span class="mt5-broker-logo">FN</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>FundedNext</strong>
+                            <small>Prop Trading</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+
+                    <button class="mt5-broker-option" type="button" data-broker="XM Global">
+                        <span class="mt5-broker-logo">XM</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>XM Global</strong>
+                            <small>Forex Broker</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+
+                    <button class="mt5-broker-option" type="button" data-broker="MetaQuotes">
+                        <span class="mt5-broker-logo">MQ</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>MetaQuotes</strong>
+                            <small>MetaTrader</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+
+                    <button class="mt5-broker-option" type="button" data-broker="Exness">
+                        <span class="mt5-broker-logo">EX</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>Exness</strong>
+                            <small>Forex Broker</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+             STEP 2: SELECT SERVER
+        ========================== -->
+            <div id="mt5Step2" class="mt5-step">
+
+                <div class="mt5-modal-heading">
+
+                    <span class="mt5-modal-eyebrow">
+                        STEP 2 OF 3
+                    </span>
+
+                    <h2>Select your server</h2>
+
+                    <p>
+                        Choose the MT5 server for your broker.
+                    </p>
+
+                </div>
+
+                <div id="mt5SelectedBroker" class="mt5-selected-broker">
+                    Selected broker
+                </div>
+
+
+                <div id="mt5ServerList" class="mt5-server-list">
+
+                    <!-- Servers will be inserted by JavaScript -->
+
+                </div>
+
+
+                <button id="mt5BackToBroker" class="mt5-back-button" type="button">
+                    ← Back to brokers
+                </button>
+
+            </div>
+
+
+            <!-- =========================
+             STEP 3: LOGIN
+        ========================== -->
+            <div id="mt5Step3" class="mt5-step">
+
+                <div class="mt5-modal-heading">
+
+                    <span class="mt5-modal-eyebrow">
+                        STEP 3 OF 3
+                    </span>
+
+                    <h2>Enter MT5 credentials</h2>
+
+                    <p>
+                        Enter the login details for your selected account.
+                    </p>
+
+                </div>
+
+
+                <div class="mt5-connection-summary">
+
+                    <div>
+                        <span>Broker</span>
+                        <strong id="mt5FinalBroker">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Server</span>
+                        <strong id="mt5FinalServer">-</strong>
+                    </div>
+
+                </div>
+
+
+                <form id="mt5LoginForm" autocomplete="off">
+
+                    <!-- LOGIN ID -->
+                    <div class="mt5-field">
+
+                        <label for="mt5LoginId">
+                            MT5 Login ID
+                        </label>
+
+                        <input id="mt5LoginId" name="mt5LoginId" type="text" inputmode="numeric"
+                            placeholder="Enter your account ID" autocomplete="off" required>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="mt5-field">
+
+                        <label for="mt5Password">
+                            MT5 Password
+                        </label>
+
+                        <div class="mt5-password-wrap">
+
+                            <input id="mt5Password" name="mt5Password" type="password"
+                                placeholder="Enter your MT5 password" autocomplete="new-password" required>
+
+                            <button id="mt5PasswordToggle" class="mt5-password-toggle" type="button">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+                    <div id="mt5LoginMessage" class="mt5-login-message" role="status"></div>
+
+
+                    <!-- CONNECT -->
+                    <button id="mt5LoginSubmit" class="mt5-submit-button" type="submit">
+                        <span>Connect MT5</span>
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <button id="mt5BackToServer" class="mt5-back-button" type="button">
+                    ← Back to servers
+                </button>
+
+            </div>
+
+
+            <!-- SECURITY -->
+            <p class="mt5-security-note">
+
+                <span>●</span>
+
+                Your credentials are handled securely
+                and are never displayed publicly.
+
+            </p>
+
+        </section>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Quantum Orderflow Algo | Login
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="auth.css"
+    >
+
+</head>
+
+<body>
+
+<div class="page">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            Q
+        </div>
+
+        <div>
+
+            <h1>
+                QUANTUM
+                <span>ORDERFLOW</span>
+                ALGO
+            </h1>
+
+            <p>
+                Automated Trading Dashboard
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- AUTH CARD -->
+
+    <div class="auth-card">
+
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <button
+                id="loginTab"
+                class="tab active"
+            >
+                SIGN IN
+            </button>
+
+
+            <button
+                id="signupTab"
+                class="tab"
+            >
+                SIGN UP
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p class="subtitle">
+                Sign in to access your dashboard.
+            </p>
+
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <button
+                class="submit-btn"
+                type="submit"
+            >
+                SIGN IN
+            </button>
+
+        </form>
+
+
+        <!-- SIGNUP FORM -->
+
+        <form
+            id="signupForm"
+            class="hidden"
+        >
+
+            <h2>
+                Create Account
+            </h2>
+
+            <p class="subtitle">
+                Create your Quantum Orderflow Algo account.
+            </p>
+
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                id="signupName"
+                type="text"
+                placeholder="Your name"
+                autocomplete="name"
+                required
+            >
+
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                id="signupEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="signupPassword"
+                type="password"
+                placeholder="Minimum 6 characters"
+                minlength="6"
+                autocomplete="new-password"
+                required
+            >
+
+
+            <button
+                class="submit-btn"
+                type="submit"
+            >
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <div class="security">
+
+            🔒 Secure authentication
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="auth.js"></script>
+
+</body>
+
+</html>
