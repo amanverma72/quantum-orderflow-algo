@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Quantum Orderflow Algo | Analytics
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="dashboard.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/mt5-live.js"></script>
+
+    <style>
+
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .analytics-stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(6, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 14px;
+
+        }
+
+        .analytics-card {
+
+            background: var(--panel);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+        }
+
+        .analytics-card span {
+
+            color: var(--muted);
+
+            font-size: 8px;
+
+        }
+
+        .analytics-card strong {
+
+            display: block;
+
+            margin-top: 8px;
+
+            font-size: 17px;
+
+        }
+
+        .chart-large {
+
+            height: 350px;
+
+            padding: 15px;
+
+        }
+
+        .analytics-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+        }
+
+        .performance-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 14px 16px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.04);
+
+            font-size: 9px;
+
+        }
+
+        .performance-row span {
+
+            color: var(--muted);
+
+        }
+
+        @media(max-width:1200px) {
+
+            .analytics-stats {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+        }
+
+        @media(max-width:800px) {
+
+            .analytics-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="layout">
+
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-box">
+                Q
+            </div>
+
+            <div>
+
+                <strong>
+                    QUANTUM
+                    <span>ORDERFLOW</span>
+                </strong>
+
+                <small>
+                    Algo Trading Terminal
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard.html" class="nav">
+                ◈ Dashboard
+            </a>
+
+            <a href="/positions.html" class="nav">
+                ▣ Positions
+            </a>
+
+            <a href="/history.html" class="nav">
+                ◷ Trade History
+            </a>
+
+            <a href="/analytics.html" class="nav active">
+                ◒ Analytics
+            </a>
+
+            <a href="/settings.html" class="nav">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="connection">
+
+                <span class="dot"></span>
+
+                <div>
+
+                    <strong>MT5 Disconnected</strong>
+
+                    <small>
+                        Connect from Dashboard
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="logoutButton"
+                class="logout"
+            >
+                LOGOUT
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Performance Analytics
+                </h1>
+
+                <p id="userWelcome">
+                    Loading account...
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="demo-badge">
+                    MT5 ACCOUNT
+                </span>
+
+                <span class="market-status">
+                    ● MARKET DATA LIVE
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+
+            <div class="page-header">
+
+                <h2>
+                    Trading Performance
+                </h2>
+
+                <p>
+                    Overview of algorithm performance and account results.
+                </p>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="analytics-stats">
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Total Profit
+                    </span>
+
+                    <strong id="totalProfit" class="green">$0.00</strong>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Total Loss
+                    </span>
+
+                    <strong id="totalLoss" class="red">$0.00</strong>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Net Profit
+                    </span>
+
+                    <strong id="netProfit" class="green">$0.00</strong>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Win Rate
+                    </span>
+
+                    <strong id="winRate">0.0%</strong>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Profit Factor
+                    </span>
+
+                    <strong id="profitFactor">0.00</strong>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <span>
+                        Max Drawdown
+                    </span>
+
+                    <strong id="maxDrawdown" class="red">0.00%</strong>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CHARTS -->
+
+            <div class="analytics-grid">
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h3>
+                                Equity Curve
+                            </h3>
+
+                            <small>
+                                Account growth
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-large">
+
+                        <canvas
+                            id="equityChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h3>
+                                Daily P/L
+                            </h3>
+
+                            <small>
+                                Recent trading days
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-large">
+
+                        <canvas
+                            id="dailyChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- PERFORMANCE DETAILS -->
+
+            <div class="analytics-grid">
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h3>
+                                Trading Statistics
+                            </h3>
+
+                            <small>
+                                Detailed metrics
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="performance-row">
+                            <span>Total Trades</span>
+                            <strong id="totalTrades">0</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Winning Trades</span>
+                            <strong id="winningTrades" class="green">0</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Losing Trades</span>
+                            <strong id="losingTrades" class="red">0</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Average Win</span>
+                            <strong id="averageWin">$0.00</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Average Loss</span>
+                            <strong id="averageLoss">$0.00</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Best Trade</span>
+                            <strong id="bestTrade" class="green">$0.00</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>Worst Trade</span>
+                            <strong id="worstTrade" class="red">$0.00</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h3>
+                                Direction Performance
+                            </h3>
+
+                            <small>
+                                BUY vs SELL
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="performance-row">
+                            <span>BUY Trades</span>
+                            <strong id="buyTrades">0</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>BUY Win Rate</span>
+                            <strong id="buyWinRate" class="green">0.0%</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>BUY Net Profit</span>
+                            <strong id="buyNetProfit" class="green">$0.00</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>SELL Trades</span>
+                            <strong id="sellTrades">0</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>SELL Win Rate</span>
+                            <strong id="sellWinRate" class="green">0.0%</strong>
+                        </div>
+
+                        <div class="performance-row">
+                            <span>SELL Net Profit</span>
+                            <strong id="sellNetProfit" class="green">$0.00</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+let equityChart=null, dailyChart=null;
+async function checkUser(){try{const r=await fetch('/api/me');const d=await r.json();if(!d.loggedIn){location.href='/';return false;}document.getElementById('userWelcome').textContent=`Welcome back, ${d.user.name}`;return true;}catch(e){location.href='/';return false;}}
+function money(v){const n=Number(v)||0;return (n>=0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function set(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+function buildCharts(history,currentBalance){
+ const chronological=[...history].sort((a,b)=>(a.time||0)-(b.time||0));
+ const net=chronological.reduce((a,t)=>a+(Number(t.pnl)||0),0);
+ let balance=Number(currentBalance||0)-net;
+ const labels=[],equity=[],daily={};
+ chronological.forEach(t=>{balance+=Number(t.pnl)||0;labels.push(`${t.date||''} ${t.time_text||''}`);equity.push(balance);const d=t.date||'Unknown';daily[d]=(daily[d]||0)+(Number(t.pnl)||0);});
+ if(!labels.length){labels=['No closed trades'];equity=[Number(currentBalance||0)];}
+ if(equityChart)equityChart.destroy(); if(dailyChart)dailyChart.destroy();
+ equityChart=new Chart(document.getElementById('equityChart'),{type:'line',data:{labels,datasets:[{data:equity,borderColor:'#20d394',backgroundColor:'rgba(32,211,148,.06)',fill:true,tension:.2,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#687588',maxTicksLimit:8},grid:{color:'#1c2530'}},y:{ticks:{color:'#687588'},grid:{color:'#1c2530'}}}}});
+ const entries=Object.entries(daily).slice(-14);
+ dailyChart=new Chart(document.getElementById('dailyChart'),{type:'bar',data:{labels:entries.length?entries.map(x=>x[0]):['No data'],datasets:[{data:entries.length?entries.map(x=>x[1]):[0],backgroundColor:entries.length?entries.map(x=>x[1]>=0?'#20d394':'#ff5c70'):['#687588']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#687588'},grid:{display:false}},y:{ticks:{color:'#687588'},grid:{color:'#1c2530'}}}}});
+}
+async function loadAnalytics(){
+ try{
+  const r=await fetch('/api/mt5/status',{cache:'no-store'}); const d=await r.json();
+  if(!d.success) throw new Error(d.error||'MT5 disconnected');
+  const h=d.history||[], st=d.statistics||{};
+  const wins=h.filter(t=>Number(t.pnl)>0), losses=h.filter(t=>Number(t.pnl)<0), buys=h.filter(t=>t.direction==='BUY'), sells=h.filter(t=>t.direction==='SELL');
+  set('totalProfit',money(st.gross_profit)); set('totalLoss',money(-(Number(st.gross_loss)||0))); set('netProfit',money(st.net_profit)); set('winRate',(Number(st.win_rate)||0).toFixed(1)+'%'); set('profitFactor',(Number(st.profit_factor)||0).toFixed(2)); set('maxDrawdown',(Number(st.max_drawdown)||0).toFixed(2)+'%');
+  set('totalTrades',st.total_trades||0);set('winningTrades',st.winning_trades||0);set('losingTrades',st.losing_trades||0);set('averageWin',money(wins.length?wins.reduce((a,b)=>a+Number(b.pnl),0)/wins.length:0));set('averageLoss',money(losses.length?losses.reduce((a,b)=>a+Number(b.pnl),0)/losses.length:0));set('bestTrade',money(wins.length?Math.max(...wins.map(t=>Number(t.pnl))):0));set('worstTrade',money(losses.length?Math.min(...losses.map(t=>Number(t.pnl))):0));
+  set('buyTrades',buys.length);set('buyWinRate',(buys.length?buys.filter(t=>Number(t.pnl)>0).length/buys.length*100:0).toFixed(1)+'%');set('buyNetProfit',money(buys.reduce((a,t)=>a+Number(t.pnl||0),0)));set('sellTrades',sells.length);set('sellWinRate',(sells.length?sells.filter(t=>Number(t.pnl)>0).length/sells.length*100:0).toFixed(1)+'%');set('sellNetProfit',money(sells.reduce((a,t)=>a+Number(t.pnl||0),0)));
+  buildCharts(h,Number(d.account?.balance)||0);
+ }catch(e){console.error(e);buildCharts([],0);}
+}
+document.getElementById('logoutButton').addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});location.href='/';});
+(async()=>{if(await checkUser()){await loadAnalytics();setInterval(loadAnalytics,2000);}})();
+</script>
+
+
+</body>
+
+</html>

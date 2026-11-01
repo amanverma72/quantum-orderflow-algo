@@ -1,0 +1,1 @@
+V6 FIX: when an open position disappears, Node immediately queries MT5 history by exact position_id and sends the exit deal to Telegram. Global exit-deal scan remains as a second safety net. This fixes close alerts being missed even when MT5 history contains the exit deal.

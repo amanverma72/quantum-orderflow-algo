@@ -1,0 +1,13 @@
+V4 FIXES
+
+- Telegram close alerts use a monotonic MT5 exit-deal watermark:
+  time_msc + deal ticket.
+- Existing MT5 history is baseline only and is not alerted.
+- Every newer exit deal is sent to Telegram.
+- If Telegram send fails, the deal is not marked delivered and is retried.
+- Detection is independent of positions_get().
+- Trade history includes fee in net P/L.
+- Trade History symbol filter is dynamically populated from MT5 history.
+- Added /api/telegram/status for diagnostics.
+
+Restart Node after extracting this build.

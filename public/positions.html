@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Quantum Orderflow Algo | Positions
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="dashboard.css"
+    >
+
+    <style>
+
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .position-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .summary-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 17px;
+        }
+
+        .summary-card span {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        .position-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .close-all-large {
+            background: rgba(255,92,112,.08);
+            color: var(--red);
+            border: 1px solid rgba(255,92,112,.25);
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 8px;
+            cursor: pointer;
+        }
+
+        @media(max-width:900px) {
+            .position-summary {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-box">
+                Q
+            </div>
+
+            <div>
+
+                <strong>
+                    QUANTUM
+                    <span>ORDERFLOW</span>
+                </strong>
+
+                <small>
+                    Algo Trading Terminal
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard.html" class="nav">
+                ◈ Dashboard
+            </a>
+
+            <a href="/positions.html" class="nav active">
+                ▣ Positions
+            </a>
+
+            <a href="/history.html" class="nav">
+                ◷ Trade History
+            </a>
+
+            <a href="/analytics.html" class="nav">
+                ◒ Analytics
+            </a>
+
+            <a href="/settings.html" class="nav">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="connection">
+
+                <span class="dot"></span>
+
+                <div>
+
+                    <strong>MT5 Disconnected</strong>
+
+                    <small>
+                        Connect from Dashboard
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="logoutButton"
+                class="logout"
+            >
+                LOGOUT
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Open Positions
+                </h1>
+
+                <p id="userWelcome">
+                    Loading account...
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="demo-badge">
+                    MT5 ACCOUNT
+                </span>
+
+                <span class="market-status">
+                    ● MARKET DATA LIVE
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+
+            <div class="page-header">
+
+                <h2>
+                    Position Management
+                </h2>
+
+                <p>
+                    Monitor and manage currently open trades.
+                </p>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="position-summary">
+
+                <div class="summary-card">
+
+                    <span>
+                        Open Positions
+                    </span>
+
+                    <strong id="openPositionsCount">0</strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Total Lots
+                    </span>
+
+                    <strong id="totalLots">0.00</strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Floating P/L
+                    </span>
+
+                    <strong id="floatingPL" class="green">$0.00</strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Margin Used
+                    </span>
+
+                    <strong id="marginUsed">$0.00</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- POSITIONS -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <div>
+
+                        <h3>
+                            Current Positions
+                        </h3>
+
+                        <small>
+                            Live MT5 positions
+                        </small>
+
+                    </div>
+
+
+                    <div class="position-actions">
+
+                        <button
+                            class="close-all-large"
+                        >
+                            CLOSE ALL
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Ticket</th>
+                                <th>Symbol</th>
+                                <th>Direction</th>
+                                <th>Lots</th>
+                                <th>Entry Price</th>
+                                <th>Current Price</th>
+                                <th>Stop Loss</th>
+                                <th>Take Profit</th>
+                                <th>P/L</th>
+                                <th>Duration</th>
+                                <th>Trailing</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="positionsBody">
+                            <tr>
+                                <td colspan="12">
+                                    <div class="empty-state">
+                                        <strong>Loading live MT5 positions...</strong>
+                                        <span>Reading the currently connected MT5 account.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+async function checkUser(){
+    try{
+        const r=await fetch('/api/me',{cache:'no-store'});
+        const d=await r.json();
+        if(!d.loggedIn){location.href='/';return false;}
+        document.getElementById('userWelcome').textContent=`Welcome back, ${d.user.name}`;
+        return true;
+    }catch(e){
+        location.href='/';
+        return false;
+    }
+}
+
+function money(v){
+    const n=Number(v)||0;
+    return (n>=0?'+':'-')+'$'+Math.abs(n).toFixed(2);
+}
+
+function showPositionMessage(title, detail=''){
+    const body=document.getElementById('positionsBody');
+    body.innerHTML=`
+        <tr>
+            <td colspan="12">
+                <div class="empty-state">
+                    <strong>${title}</strong>
+                    <span>${detail}</span>
+                </div>
+            </td>
+        </tr>`;
+}
+
+function renderPositions(ps){
+    const body=document.getElementById('positionsBody');
+
+    if(!Array.isArray(ps) || ps.length===0){
+        showPositionMessage(
+            'No open MT5 positions',
+            'There are currently no open positions in the connected MT5 account.'
+        );
+        return;
+    }
+
+    body.innerHTML=ps.map(p=>{
+        const profit=Number(p.profit)||0;
+        const type=p.type==='BUY'?'buy-tag':'sell-tag';
+        const openTime=Number(p.open_time)||0;
+        const dur=Math.max(0,Math.floor((Date.now()-openTime*1000)/1000));
+        const h=Math.floor(dur/3600);
+        const m=Math.floor((dur%3600)/60);
+        const symbol=String(p.symbol||'');
+        const digits=symbol.includes('XAU')||symbol.includes('GOLD')?2:5;
+
+        return `
+        <tr>
+            <td>#${p.ticket}</td>
+            <td><strong>${symbol}</strong></td>
+            <td><span class="${type}">${p.type}</span></td>
+            <td>${Number(p.volume||0).toFixed(2)}</td>
+            <td>${Number(p.entry_price||0).toFixed(digits)}</td>
+            <td>${Number(p.current_price||0).toFixed(digits)}</td>
+            <td>${Number(p.stop_loss||0).toFixed(digits)}</td>
+            <td>${Number(p.take_profit||0).toFixed(digits)}</td>
+            <td class="${profit>=0?'green':'red'}">${money(profit)}</td>
+            <td>${h}h ${m}m</td>
+            <td>${p.trailing?'ON':'—'}</td>
+            <td><button class="close-btn" data-ticket="${p.ticket}">CLOSE</button></td>
+        </tr>`;
+    }).join('');
+
+    body.querySelectorAll('.close-btn').forEach(b=>{
+        b.addEventListener('click',async()=>{
+            if(!confirm(`Close MT5 position #${b.dataset.ticket}?`)) return;
+            b.disabled=true;
+            b.textContent='CLOSING...';
+
+            try{
+                const r=await fetch('/api/mt5/close',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({ticket:b.dataset.ticket})
+                });
+                const d=await r.json();
+
+                if(!r.ok || !d.success){
+                    throw new Error(d.error||'Close failed');
+                }
+
+                await loadPositions();
+            }catch(e){
+                alert(e.message);
+                b.disabled=false;
+                b.textContent='CLOSE';
+            }
+        });
+    });
+}
+
+async function loadPositions(){
+    try{
+        const r=await fetch('/api/mt5/status',{cache:'no-store'});
+        const d=await r.json();
+
+        if(!r.ok || !d.success || !d.connected){
+            throw new Error(d.error||'MT5 disconnected');
+        }
+
+        const ps=Array.isArray(d.positions)?d.positions:[];
+
+        renderPositions(ps);
+
+        const lots=ps.reduce((a,p)=>a+Number(p.volume||0),0);
+        const floating=ps.reduce((a,p)=>a+Number(p.profit||0),0);
+
+        document.getElementById('openPositionsCount').textContent=ps.length;
+        document.getElementById('totalLots').textContent=lots.toFixed(2);
+
+        const f=document.getElementById('floatingPL');
+        f.textContent=money(floating);
+        f.className=floating>=0?'green':'red';
+
+        document.getElementById('marginUsed').textContent=
+            '$'+Number(d.account?.margin||0).toFixed(2);
+
+    }catch(e){
+        showPositionMessage(
+            'MT5 disconnected',
+            'Connect MT5 from the Dashboard to see the real positions for that account.'
+        );
+        document.getElementById('openPositionsCount').textContent='0';
+        document.getElementById('totalLots').textContent='0.00';
+        document.getElementById('floatingPL').textContent='$0.00';
+        document.getElementById('floatingPL').className='green';
+        document.getElementById('marginUsed').textContent='$0.00';
+    }
+}
+
+document.querySelectorAll('.close-all-large').forEach(b=>{
+    b.addEventListener('click',async()=>{
+        if(!confirm('Close ALL currently open MT5 positions?')) return;
+
+        b.disabled=true;
+        b.textContent='CLOSING...';
+
+        try{
+            const r=await fetch('/api/mt5/close-all',{method:'POST'});
+            const d=await r.json();
+            if(!r.ok || !d.success) throw new Error(d.error||'Close all failed');
+            await loadPositions();
+        }catch(e){
+            alert(e.message);
+        }finally{
+            b.disabled=false;
+            b.textContent='CLOSE ALL';
+        }
+    });
+});
+
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+    await fetch('/api/logout',{method:'POST'});
+    location.href='/';
+});
+
+(async()=>{
+    if(await checkUser()){
+        await loadPositions();
+        setInterval(loadPositions,1000);
+    }
+})();
+</script>
+<script src="/mt5-live.js"></script>
+</body>
+
+</html>

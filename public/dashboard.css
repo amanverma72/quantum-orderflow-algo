@@ -2066,3 +2066,71 @@ tr:hover {
         height: 190px;
     }
 }
+
+
+/* =========================================
+   SIDEBAR NAVIGATION FIX
+   ========================================= */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 4px;
+}
+
+.sidebar .nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* =========================================
+   MT5 CONNECT BUTTON
+   ========================================= */
+
+.mt5-connect-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    background: #101722;
+    color: #ffffff;
+
+    border: 1px solid #24405f;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mt5-connect-button:hover {
+    background: #162235;
+    border-color: #2f6da8;
+}
+
+.mt5-connect-button:active {
+    transform: translateY(1px);
+}
+
+.mt5-button-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #20d89b;
+    border-radius: 50%;
+
+    display: inline-block;
+} 

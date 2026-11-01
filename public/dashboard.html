@@ -60,31 +60,25 @@
 
             <nav>
 
-
-                <button class="nav active">
+                <button class="nav active" type="button" onclick="window.location.href='/dashboard.html'">
                     ◈ Dashboard
                 </button>
 
-
-                <button class="nav">
+                <button class="nav" type="button" onclick="window.location.href='/positions.html'">
                     ▣ Positions
                 </button>
 
-
-                <button class="nav">
+                <button class="nav" type="button" onclick="window.location.href='/history.html'">
                     ◷ Trade History
                 </button>
 
-
-                <button class="nav">
+                <button class="nav" type="button" onclick="window.location.href='/analytics.html'">
                     ◒ Analytics
                 </button>
 
-
-                <button class="nav">
+                <button class="nav" type="button" onclick="window.location.href='/settings.html'">
                     ⚙ Settings
                 </button>
-
 
             </nav>
 
@@ -329,36 +323,10 @@
                     </div>
 
 
-                    <div class="market-info">
+                    
 
 
-                        <small>
-                            SPREAD
-                        </small>
-
-
-                        <strong>
-                            22 pts
-                        </strong>
-
-
-                    </div>
-
-
-                    <div class="market-info">
-
-
-                        <small>
-                            SESSION
-                        </small>
-
-
-                        <strong class="green">
-                            NEW YORK
-                        </strong>
-
-
-                    </div>
+                    
 
 
                 </div>
@@ -674,8 +642,8 @@
                                     Total Profit
                                 </span>
 
-                                <strong class="green">
-                                    $1,824
+                                <strong id="totalProfit" class="green">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -687,8 +655,8 @@
                                     Total Loss
                                 </span>
 
-                                <strong class="red">
-                                    -$632
+                                <strong id="totalLoss" class="red">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -700,8 +668,8 @@
                                     Net Profit
                                 </span>
 
-                                <strong class="green">
-                                    $1,192
+                                <strong id="netProfit" class="green">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -713,8 +681,8 @@
                                     Average Win
                                 </span>
 
-                                <strong>
-                                    $52.11
+                                <strong id="averageWin">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -726,8 +694,8 @@
                                     Average Loss
                                 </span>
 
-                                <strong>
-                                    -$48.61
+                                <strong id="averageLoss">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -739,8 +707,8 @@
                                     Best Trade
                                 </span>
 
-                                <strong class="green">
-                                    +$184
+                                <strong id="bestTrade" class="green">
+                                    $0.00
                                 </strong>
 
                             </div>
@@ -750,126 +718,6 @@
 
 
                     </div>
-
-
-                    <!-- RISK -->
-
-
-                    <div class="panel">
-
-
-                        <div class="panel-title">
-
-
-                            <div>
-
-                                <h3>
-                                    Risk Management
-                                </h3>
-
-                                <small>
-                                    Current configuration
-                                </small>
-
-                            </div>
-
-
-                            <span class="safe">
-                                SAFE
-                            </span>
-
-
-                        </div>
-
-
-                        <div class="risk">
-
-
-                            <div>
-
-                                <span>
-                                    Risk / Trade
-                                </span>
-
-                                <strong>
-                                    1.0%
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    Max Daily Loss
-                                </span>
-
-                                <strong>
-                                    5%
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    Trades Today
-                                </span>
-
-                                <strong>
-                                    4 / 10
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    Max Positions
-                                </span>
-
-                                <strong>
-                                    3
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    Max Lot
-                                </span>
-
-                                <strong>
-                                    1.00
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    Trailing Stop
-                                </span>
-
-                                <strong class="green">
-                                    ON
-                                </strong>
-
-                            </div>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                </div>
 
 
                 <!-- =====================
@@ -951,142 +799,10 @@
                             </thead>
 
 
-                            <tbody>
+                            <tbody id="recentTradesBody">
 
 
-                                <tr>
-
-                                    <td>
-                                        13 Aug 2026
-                                    </td>
-
-                                    <td>
-                                        #948120
-                                    </td>
-
-                                    <td>
-                                        XAUUSD
-                                    </td>
-
-                                    <td>
-
-                                        <span class="buy-tag">
-                                            BUY
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-                                        2638.20
-                                    </td>
-
-                                    <td>
-                                        2644.90
-                                    </td>
-
-                                    <td>
-                                        0.20
-                                    </td>
-
-                                    <td class="green">
-                                        +$134
-                                    </td>
-
-                                    <td class="green">
-                                        WIN
-                                    </td>
-
-                                </tr>
-
-
-                                <tr>
-
-                                    <td>
-                                        13 Aug 2026
-                                    </td>
-
-                                    <td>
-                                        #948004
-                                    </td>
-
-                                    <td>
-                                        EURUSD
-                                    </td>
-
-                                    <td>
-
-                                        <span class="sell-tag">
-                                            SELL
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-                                        1.16882
-                                    </td>
-
-                                    <td>
-                                        1.16731
-                                    </td>
-
-                                    <td>
-                                        0.10
-                                    </td>
-
-                                    <td class="green">
-                                        +$151
-                                    </td>
-
-                                    <td class="green">
-                                        WIN
-                                    </td>
-
-                                </tr>
-
-
-                                <tr>
-
-                                    <td>
-                                        12 Aug 2026
-                                    </td>
-
-                                    <td>
-                                        #947889
-                                    </td>
-
-                                    <td>
-                                        GBPUSD
-                                    </td>
-
-                                    <td>
-
-                                        <span class="buy-tag">
-                                            BUY
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-                                        1.34521
-                                    </td>
-
-                                    <td>
-                                        1.34390
-                                    </td>
-
-                                    <td>
-                                        0.10
-                                    </td>
-
-                                    <td class="red">
-                                        -$42
-                                    </td>
-
-                                    <td class="red">
-                                        LOSS
-                                    </td>
-
-                                </tr>
+                                
 
 
                             </tbody>
@@ -1193,6 +909,18 @@
                         <span class="mt5-broker-info">
                             <strong>MetaQuotes</strong>
                             <small>MetaTrader</small>
+                        </span>
+
+                        <span class="mt5-arrow">›</span>
+                    </button>
+
+
+                    <button class="mt5-broker-option" type="button" data-broker="Pepperstone Group Limited">
+                        <span class="mt5-broker-logo">PS</span>
+
+                        <span class="mt5-broker-info">
+                            <strong>Pepperstone Group Limited</strong>
+                            <small>Forex Broker</small>
                         </span>
 
                         <span class="mt5-arrow">›</span>
@@ -1359,6 +1087,7 @@
     </div>
 
     <script src="dashboard.js"></script>
+    <script src="/mt5-live.js"></script>
 </body>
 
 </html>

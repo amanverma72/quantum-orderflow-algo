@@ -1,0 +1,88 @@
+QUANTUM ORDERFLOW - MT5 / TELEGRAM UPDATE
+
+This build includes:
+
+1. REAL MT5 POSITIONS
+   - Removed the hard-coded demo XAUUSD/EURUSD positions.
+   - Positions page now renders only data returned by mt5.positions_get().
+   - Zero MT5 positions = zero positions shown.
+   - Individual CLOSE buttons use the real MT5 ticket.
+   - CLOSE ALL closes only positions in the currently connected MT5 account.
+   - Removed the fake/demo position-control container.
+
+2. MULTI-TIMEFRAME MT5 MARKET DATA
+   - MT5 bridge now exposes candles for:
+       M5
+       M15
+       H1
+   - Existing `market.candles` remains M5 for compatibility.
+   - New field: `market.candles_by_timeframe`.
+
+3. AUTOMATIC TELEGRAM MT5 MONITOR
+   - MT5 connected notification.
+   - MT5 disconnected notification.
+   - New real position / trade executed notification.
+   - Trade closed notification.
+   - STOP LOSS / TAKE PROFIT classification when MT5 history reason/comment identifies it.
+   - Uses the same MT5 session/account as the dashboard.
+
+4. QOA A+ TELEGRAM SIGNAL INTERFACE
+   - POST /api/telegram/qoa-signal
+   - Supports M5, M15 and H1.
+   - Supports stage: formed or tapped.
+   - A tapped signal sends Telegram buttons:
+       EXECUTE
+       IGNORE
+   - EXECUTE sends the order to the currently connected MT5 account.
+   - IGNORE sends an ignored notification.
+
+IMPORTANT:
+The uploaded dashboard ZIP did NOT contain the actual QOA/Pine/EA source that calculates
+QML, Dual CHOCH, TJL2, ISS3/ISS4, etc. Therefore this build does NOT invent a different
+A+ algorithm. The QOA signal endpoint is ready for the actual EA/Pine engine to send its
+real level-formed and level-tapped events.
+
+The Telegram bot token already existed in the uploaded .env and was preserved in this build.
+Because the token has been exposed in chat, rotate it with BotFather after your demo/project
+testing and replace TELEGRAM_BOT_TOKEN in .env.
+
+Run:
+    npm start
+
+For the first test:
+    http://localhost:3000/api/telegram/test
+
+
+CLOSED-TRADE / HISTORY FIX (v2)
+
+This revision specifically fixes two issues:
+
+A) TELEGRAM CLOSED-TRADE ALERTS
+   The monitor no longer waits for a position to remain visible in
+   positions_get(). It reads MT5 EXIT DEALS using history_deals_get()
+   and tracks the unique MT5 deal ticket.
+   This catches a trade that opens and closes between two polling cycles.
+   The alert includes actual net P/L:
+       profit + commission + swap + fee
+   and includes entry, exit, volume, symbol, direction, ticket and reason.
+
+B) TRADE HISTORY
+   The existing grouped MT5 history remains the dashboard history source,
+   while raw exit deals are also exposed as `closed_deals` for real-time
+   close notifications.
+   The history is refreshed through the same live MT5 account session.
+
+C) POSITION PAGE
+   The current positions table contains no hard-coded XAUUSD/EURUSD rows.
+   It renders only the result of mt5.positions_get().
+   If MT5 returns zero positions, the UI explicitly shows:
+       No open MT5 positions
+
+D) POLLING
+   Live monitor interval is 1 second.
+
+VALIDATION
+   server.js passed `node --check`.
+   mt5_bridge.py passed Python compilation.
+   The actual MT5 runtime must still be tested on the Windows machine
+   where the MetaTrader 5 terminal and MetaTrader5 Python package exist.

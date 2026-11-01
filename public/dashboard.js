@@ -93,6 +93,7 @@ let currentPrice =
 
 
 let priceHistory = [];
+let candles = [];
 
 
 for (
@@ -133,38 +134,40 @@ const ctx =
    DRAW CHART
 ==================================== */
 
+/* ====================================
+   DRAW M5 CANDLE CHART
+==================================== */
+
 function drawChart() {
 
     const width =
         canvas.clientWidth;
 
-
     const height =
         canvas.clientHeight;
-
 
     if (
         width <= 0 ||
         height <= 0
     ) {
-
         return;
-
     }
 
+    if (
+        !Array.isArray(candles) ||
+        candles.length === 0
+    ) {
+        return;
+    }
 
     const ratio =
-        window.devicePixelRatio ||
-        1;
-
+        window.devicePixelRatio || 1;
 
     canvas.width =
         width * ratio;
 
-
     canvas.height =
         height * ratio;
-
 
     ctx.setTransform(
         ratio,
@@ -175,7 +178,6 @@ function drawChart() {
         0
     );
 
-
     ctx.clearRect(
         0,
         0,
@@ -185,29 +187,27 @@ function drawChart() {
 
 
     /* ====================
-       VALUES
+       PRICE RANGE
     ==================== */
 
     const maximum =
         Math.max(
-            ...priceHistory
+            ...candles.map(
+                candle => candle.high
+            )
         );
-
 
     const minimum =
         Math.min(
-            ...priceHistory
+            ...candles.map(
+                candle => candle.low
+            )
         );
 
-
     const range =
-        maximum -
-        minimum ||
-        1;
+        maximum - minimum || 1;
 
-
-    const padding =
-        20;
+    const padding = 20;
 
 
     /* ====================
@@ -217,9 +217,7 @@ function drawChart() {
     ctx.strokeStyle =
         "#1c2530";
 
-    ctx.lineWidth =
-        1;
-
+    ctx.lineWidth = 1;
 
     for (
         let i = 1;
@@ -228,57 +226,111 @@ function drawChart() {
     ) {
 
         const y =
-            (height / 5) *
-            i;
-
+            (height / 5) * i;
 
         ctx.beginPath();
-
 
         ctx.moveTo(
             0,
             y
         );
 
-
         ctx.lineTo(
             width,
             y
         );
 
-
         ctx.stroke();
-
     }
 
 
     /* ====================
-       LINE
+       CANDLE SETTINGS
     ==================== */
 
-    ctx.beginPath();
+    const chartWidth =
+        width - padding * 2;
+
+    const candleSpace =
+        chartWidth / candles.length;
+
+    const candleWidth =
+        Math.max(
+            2,
+            candleSpace * 0.65
+        );
 
 
-    priceHistory.forEach(
-        (
-            price,
-            index
-        ) => {
+    /* ====================
+       DRAW CANDLES
+    ==================== */
 
+    candles.forEach(
+        (candle, index) => {
 
             const x =
                 padding +
-                index /
-                (priceHistory.length - 1) *
-                (width -
-                    padding * 2);
+                index * candleSpace +
+                candleSpace / 2;
+
+            const open =
+                candle.open;
+
+            const high =
+                candle.high;
+
+            const low =
+                candle.low;
+
+            const close =
+                candle.close;
 
 
-            const y =
+            /* ====================
+               PRICE TO Y
+            ==================== */
+
+            const yHigh =
                 height -
                 padding -
                 (
-                    (price - minimum) /
+                    (high - minimum) /
+                    range
+                ) *
+                (
+                    height -
+                    padding * 2
+                );
+
+            const yLow =
+                height -
+                padding -
+                (
+                    (low - minimum) /
+                    range
+                ) *
+                (
+                    height -
+                    padding * 2
+                );
+
+            const yOpen =
+                height -
+                padding -
+                (
+                    (open - minimum) /
+                    range
+                ) *
+                (
+                    height -
+                    padding * 2
+                );
+
+            const yClose =
+                height -
+                padding -
+                (
+                    (close - minimum) /
                     range
                 ) *
                 (
@@ -287,57 +339,158 @@ function drawChart() {
                 );
 
 
-            if (index === 0) {
+            /* ====================
+               BULL / BEAR
+            ==================== */
 
-                ctx.moveTo(
-                    x,
-                    y
-                );
+            const bullish =
+                close >= open;
 
+
+            if (bullish) {
+
+                ctx.strokeStyle =
+                    "#20d394";
+
+                ctx.fillStyle =
+                    "#20d394";
+
+            } else {
+
+                ctx.strokeStyle =
+                    "#ff4d6d";
+
+                ctx.fillStyle =
+                    "#ff4d6d";
             }
 
-            else {
 
-                ctx.lineTo(
-                    x,
-                    y
+            /* ====================
+               WICK
+            ==================== */
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                x,
+                yHigh
+            );
+
+            ctx.lineTo(
+                x,
+                yLow
+            );
+
+            ctx.stroke();
+
+
+            /* ====================
+               BODY
+            ==================== */
+
+            const bodyTop =
+                Math.min(
+                    yOpen,
+                    yClose
                 );
 
-            }
+            const bodyBottom =
+                Math.max(
+                    yOpen,
+                    yClose
+                );
 
+            const bodyHeight =
+                Math.max(
+                    1,
+                    bodyBottom -
+                    bodyTop
+                );
+
+
+            ctx.fillRect(
+                x -
+                candleWidth / 2,
+
+                bodyTop,
+
+                candleWidth,
+
+                bodyHeight
+            );
         }
     );
 
 
-    ctx.strokeStyle =
-        "#20d394";
-
-
-    ctx.lineWidth =
-        2;
-
-
-    ctx.stroke();
-
-
     /* ====================
-       PRICE LABEL
+       CURRENT PRICE
     ==================== */
 
-    ctx.fillStyle =
-        "#20d394";
+    if (
+        typeof currentPrice ===
+        "number"
+    ) {
+
+        const priceY =
+            height -
+            padding -
+            (
+                (currentPrice -
+                    minimum) /
+                range
+            ) *
+            (
+                height -
+                padding * 2
+            );
 
 
-    ctx.font =
-        "11px Arial";
+        ctx.strokeStyle =
+            "#20d394";
+
+        ctx.lineWidth = 1;
+
+        ctx.setLineDash([
+            4,
+            4
+        ]);
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            0,
+            priceY
+        );
+
+        ctx.lineTo(
+            width,
+            priceY
+        );
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
 
 
-    ctx.fillText(
-        currentPrice.toFixed(2),
-        width - 65,
-        20
-    );
+        /* ====================
+           PRICE LABEL
+        ==================== */
 
+        ctx.fillStyle =
+            "#20d394";
+
+        ctx.font =
+            "11px Arial";
+
+        ctx.fillText(
+            currentPrice.toFixed(2),
+            width - 65,
+            Math.max(
+                15,
+                priceY - 5
+            )
+        );
+    }
 }
 
 
@@ -387,7 +540,18 @@ async function updateMT5Data() {
 
         updatePositions(data.positions || []);
 
-        updateTradingStatistics(data.statistics || []);
+        updateTradingStatistics(data.statistics || {});
+
+        updatePerformance(data.history || []);
+
+        //updateRiskManagement(
+        //    data.history || [],
+        //    data.account || {}
+        //);
+
+        updateRecentTradeHistory(data.history || []);
+
+
 
         document.getElementById(
             "balance"
@@ -464,6 +628,17 @@ async function updateMT5Data() {
 
             currentPrice =
                 bid;
+
+            // ====================================
+            // MT5 M5 CANDLES
+            // ====================================
+
+            if (
+                Array.isArray(data.market.candles) &&
+                data.market.candles.length > 0
+            ) {
+                candles = data.market.candles;
+            }
 
             priceHistory.shift();
 
@@ -644,7 +819,7 @@ updateMT5Data();
 
 setInterval(
     updateMT5Data,
-    1000
+    2000
 );
 
 
@@ -1233,6 +1408,10 @@ const mt5BrokerServers = {
     "Exness": [
         "Exness-MT5Real",
         "Exness-MT5Trial"
+    ],
+
+    "Pepperstone Group Limited": [
+        "Pepperstone-Demo"
     ]
 
 };
@@ -1532,6 +1711,7 @@ if (mt5LoginForm) {
                 },
 
                 body: JSON.stringify({
+                    broker: selectedMT5Broker,
                     login: login,
                     password: password,
                     server: selectedMT5Server
@@ -1639,3 +1819,300 @@ document.addEventListener("keydown", (event) => {
     }
 
 });
+
+
+/* ====================================
+   LIVE PERFORMANCE
+==================================== */
+
+function updatePerformance(history) {
+
+    const trades =
+        Array.isArray(history)
+            ? history
+            : [];
+
+    const profits =
+        trades
+            .map(t => Number(t.pnl || 0))
+            .filter(p => p > 0);
+
+    const losses =
+        trades
+            .map(t => Number(t.pnl || 0))
+            .filter(p => p < 0);
+
+    const totalProfit =
+        profits.reduce(
+            (sum, value) => sum + value,
+            0
+        );
+
+    const totalLoss =
+        losses.reduce(
+            (sum, value) => sum + value,
+            0
+        );
+
+    const netProfit =
+        totalProfit + totalLoss;
+
+    const averageWin =
+        profits.length
+            ? totalProfit / profits.length
+            : 0;
+
+    const averageLoss =
+        losses.length
+            ? totalLoss / losses.length
+            : 0;
+
+    const bestTrade =
+        profits.length
+            ? Math.max(...profits)
+            : 0;
+
+
+    const totalProfitEl =
+        document.getElementById(
+            "totalProfit"
+        );
+
+    const totalLossEl =
+        document.getElementById(
+            "totalLoss"
+        );
+
+    const netProfitEl =
+        document.getElementById(
+            "netProfit"
+        );
+
+    const averageWinEl =
+        document.getElementById(
+            "averageWin"
+        );
+
+    const averageLossEl =
+        document.getElementById(
+            "averageLoss"
+        );
+
+    const bestTradeEl =
+        document.getElementById(
+            "bestTrade"
+        );
+
+
+    if (totalProfitEl) {
+
+        totalProfitEl.textContent =
+            formatMoney(totalProfit);
+
+    }
+
+
+    if (totalLossEl) {
+
+        totalLossEl.textContent =
+            formatMoney(totalLoss);
+
+    }
+
+
+    if (netProfitEl) {
+
+        netProfitEl.textContent =
+            formatMoney(netProfit);
+
+    }
+
+
+    if (averageWinEl) {
+
+        averageWinEl.textContent =
+            formatMoney(averageWin);
+
+    }
+
+
+    if (averageLossEl) {
+
+        averageLossEl.textContent =
+            formatMoney(averageLoss);
+
+    }
+
+
+    if (bestTradeEl) {
+
+        bestTradeEl.textContent =
+            formatMoney(bestTrade);
+
+    }
+
+}
+
+/* ====================================
+   LIVE RECENT TRADE HISTORY
+==================================== */
+
+function updateRecentTradeHistory(history) {
+
+    const body =
+        document.getElementById(
+            "recentTradesBody"
+        );
+
+    if (!body) {
+        return;
+    }
+
+
+    const trades =
+        Array.isArray(history)
+            ? history.slice(0, 5)
+            : [];
+
+
+    if (trades.length === 0) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="9" style="text-align:center;">
+                    No completed trades
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    body.innerHTML =
+        trades.map(trade => {
+
+            const pnl =
+                Number(trade.pnl || 0);
+
+            const pnlClass =
+                pnl > 0
+                    ? "green"
+                    : pnl < 0
+                        ? "red"
+                        : "";
+
+
+            const resultClass =
+                pnl > 0
+                    ? "green"
+                    : pnl < 0
+                        ? "red"
+                        : "";
+
+
+            const directionClass =
+                trade.direction === "BUY"
+                    ? "buy-tag"
+                    : "sell-tag";
+
+
+            return `
+                <tr>
+
+                    <td>
+                        ${trade.date || "-"}
+                    </td>
+
+                    <td>
+                        #${trade.ticket || "-"}
+                    </td>
+
+                    <td>
+                        ${trade.symbol || "-"}
+                    </td>
+
+                    <td>
+                        <span class="${directionClass}">
+                            ${trade.direction || "-"}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${Number(trade.entry || 0).toFixed(5)}
+                    </td>
+
+                    <td>
+                        ${Number(trade.exit || 0).toFixed(5)}
+                    </td>
+
+                    <td>
+                        ${Number(trade.lot || 0).toFixed(2)}
+                    </td>
+
+                    <td class="${pnlClass}">
+                        ${pnl >= 0 ? "+" : ""}
+                        $${pnl.toFixed(2)}
+                    </td>
+
+                    <td class="${resultClass}">
+                        ${trade.result || "-"}
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+}
+
+
+function updateRiskManagement(history, account) {
+
+    const trades = Array.isArray(history)
+        ? history
+        : [];
+
+    const today = new Date()
+        .toISOString()
+        .slice(0, 10);
+
+    const todayTrades = trades.filter(trade => {
+        return trade.date === today;
+    });
+
+    const tradesToday =
+        document.getElementById("tradesToday");
+
+    if (tradesToday) {
+        tradesToday.textContent =
+            todayTrades.length;
+    }
+
+    const riskPerTrade =
+        document.getElementById("riskPerTrade");
+
+    if (riskPerTrade) {
+        riskPerTrade.textContent = "1.0%";
+    }
+
+    const maxDailyLoss =
+        document.getElementById("maxDailyLoss");
+
+    if (maxDailyLoss) {
+        maxDailyLoss.textContent = "5%";
+    }
+
+    const maxPositions =
+        document.getElementById("maxPositions");
+
+    if (maxPositions) {
+        maxPositions.textContent = "3";
+    }
+
+    const maxLot =
+        document.getElementById("maxLot");
+
+    if (maxLot) {
+        maxLot.textContent = "1.00";
+    }
+}
